@@ -70,7 +70,7 @@ func _get_combat_scene() -> Battle:
 func _get_rhythm_scene(scene: Battle) -> RhythmCore:
 	if scene == null:
 		return null
-	return scene.get_node_or_null("%RhythmCore") as RhythmCore
+	return scene.get_node_or_null("RhythmCore") as RhythmCore
 	
 func _apply_player_layout(core:RhythmCore) -> void:
 	# keep track of the stack (of benched characters)
@@ -82,7 +82,9 @@ func _apply_player_layout(core:RhythmCore) -> void:
 		if p == null:
 			push_warning("Missing portrait node for " + c)
 			continue
-
+		
+		p.z_index = 5 - bench_index # to fix clipping
+		
 		if c == active_player: # if they are to be active
 			p.position = ACTIVE_POS
 			p.scale = Vector2(1.0,1.0)
@@ -111,6 +113,7 @@ func _apply_enemies(core: RhythmCore)-> void:
 		var offset := (i - (count -1)/2.0) * ENEMY_SPACING
 		enemy.position = Vector2(ENEMY_CENTER_X + offset, ENEMY_Y)
 		enemy.scale = ENEMY_SCALE
+		enemy.z_index = -20
 		core.add_child(enemy)
 		_spawned_enemies.append(enemy)
 		
