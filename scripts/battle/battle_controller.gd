@@ -1,3 +1,4 @@
+class_name Battle
 extends Node2D
 
 const ENCOUNTER_ID: StringName = &"demo_boss"
