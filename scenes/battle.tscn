@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cdqgfel2a3njf"]
 
-[ext_resource type="Script" path="res://scripts/battle/battle_controller.gd" id="1_controller"]
-[ext_resource type="PackedScene" path="res://scenes/rhythm_core.tscn" id="2_rhythm"]
-[ext_resource type="Script" path="res://scripts/battle/rhythm_penalty.gd" id="3_penalty"]
+[ext_resource type="Script" uid="uid://cduo01tmsnmfo" path="res://scripts/battle/battle_controller.gd" id="1_controller"]
+[ext_resource type="PackedScene" uid="uid://b078noinj5olf" path="res://scenes/rhythm_core.tscn" id="2_rhythm"]
+[ext_resource type="Script" uid="uid://demji25ewk78p" path="res://scripts/battle/rhythm_penalty.gd" id="3_penalty"]
 
 [sub_resource type="Resource" id="Resource_missed_note"]
 script = ExtResource("3_penalty")
@@ -12,16 +12,17 @@ damage = 5.0
 script = ExtResource("3_penalty")
 damage = 3.0
 
-[node name="Battle" type="Node2D"]
+[node name="Battle" type="Node2D" unique_id=85341472]
 script = ExtResource("1_controller")
 missed_note_penalty = SubResource("Resource_missed_note")
 extra_note_penalty = SubResource("Resource_extra_note")
 
-[node name="RhythmCore" parent="." instance=ExtResource("2_rhythm")]
+[node name="RhythmCore" parent="." unique_id=1087516314 instance=ExtResource("2_rhythm")]
+unique_name_in_owner = true
 
-[node name="BattleHud" type="CanvasLayer" parent="."]
+[node name="BattleHud" type="CanvasLayer" parent="." unique_id=197860184]
 
-[node name="Readout" type="VBoxContainer" parent="BattleHud"]
+[node name="Readout" type="VBoxContainer" parent="BattleHud" unique_id=743207658]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -30,12 +31,16 @@ offset_top = 16.0
 offset_right = -16.0
 grow_horizontal = 0
 
-[node name="PlayerHealth" type="Label" parent="BattleHud/Readout"]
+[node name="PlayerHealth" type="Label" parent="BattleHud/Readout" unique_id=730250504]
+layout_mode = 2
 
-[node name="BossHealth" type="Label" parent="BattleHud/Readout"]
+[node name="BossHealth" type="Label" parent="BattleHud/Readout" unique_id=1892874139]
+layout_mode = 2
 
-[node name="Result" type="Label" parent="BattleHud/Readout"]
+[node name="Result" type="Label" parent="BattleHud/Readout" unique_id=1356453552]
+layout_mode = 2
 
-[node name="RetryButton" type="Button" parent="BattleHud/Readout"]
+[node name="RetryButton" type="Button" parent="BattleHud/Readout" unique_id=93642072]
 visible = false
+layout_mode = 2
 text = "Retry"
