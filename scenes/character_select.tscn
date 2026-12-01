@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://ncf8wh0jrmkr"]
+
+[ext_resource type="Script" uid="uid://dj3vlm041ug0" path="res://scripts/character_select.gd" id="1_jgus3"]
+[ext_resource type="PackedScene" uid="uid://c5m10mnof5x6c" path="res://scenes/character_portrait.tscn" id="1_x8mhf"]
+
+[sub_resource type="Theme" id="Theme_x8mhf"]
+
+[node name="CharacterSelect" type="Control" unique_id=2089956726]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_x8mhf")
+script = ExtResource("1_jgus3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=84849339]
+layout_mode = 0
+offset_left = -578.0
+offset_top = -322.0
+offset_right = 577.0
+offset_bottom = 322.0
+
+[node name="button_box" type="HBoxContainer" parent="VBoxContainer" unique_id=1490702168]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="guitar_btn" type="Button" parent="VBoxContainer/button_box" unique_id=192668983]
+custom_minimum_size = Vector2(175.2, 10)
+custom_maximum_size = Vector2(219, -1)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+toggle_mode = true
+
+[node name="guitarist_portrait" parent="VBoxContainer/button_box/guitar_btn" unique_id=113705700 instance=ExtResource("1_x8mhf")]
+position = Vector2(87.6, 212.675)
+scale = Vector2(0.79, 0.79)
+
+[node name="bass_btn" type="Button" parent="VBoxContainer/button_box" unique_id=1260040489]
+custom_minimum_size = Vector2(175.2, 10)
+custom_maximum_size = Vector2(219, -1)
+clip_contents = true
+layout_mode = 2
+toggle_mode = true
+
+[node name="bassist_portrait" parent="VBoxContainer/button_box/bass_btn" unique_id=780195653 instance=ExtResource("1_x8mhf")]
+position = Vector2(87.6, 178.01)
+scale = Vector2(0.79, 0.79)
+character_name = "bassist"
+
+[node name="piano_btn" type="Button" parent="VBoxContainer/button_box" unique_id=1484017093]
+custom_minimum_size = Vector2(175.2, 10)
+custom_maximum_size = Vector2(219, -1)
+clip_contents = true
+layout_mode = 2
+toggle_mode = true
+
+[node name="pianist_portrait" parent="VBoxContainer/button_box/piano_btn" unique_id=1314737774 instance=ExtResource("1_x8mhf")]
+position = Vector2(87.6, 114.235)
+scale = Vector2(0.79, 0.79)
+character_name = "pianist"
+
+[node name="drum_btn" type="Button" parent="VBoxContainer/button_box" unique_id=1311777554]
+custom_minimum_size = Vector2(175.2, 10)
+custom_maximum_size = Vector2(219, -1)
+clip_contents = true
+layout_mode = 2
+toggle_mode = true
+
+[node name="drummer_portrait" parent="VBoxContainer/button_box/drum_btn" unique_id=963683276 instance=ExtResource("1_x8mhf")]
+position = Vector2(87.6, 196.185)
+scale = Vector2(0.79, 0.79)
+character_name = "drummer"
+
+[node name="start_btn" type="Button" parent="VBoxContainer" unique_id=110506550]
+custom_minimum_size = Vector2(900, 200)
+custom_maximum_size = Vector2(900, 191.435)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
