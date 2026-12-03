@@ -1,6 +1,118 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/items/battle_inventory_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://assets/hud/forged_readout.tres" id="2_readout"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14, 0.07, 0.10, 0.99)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.68, 0.38, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 9.0
+content_margin_top = 9.0
+content_margin_right = 9.0
+content_margin_bottom = 9.0
+bg_color = Color(0.23, 0.10, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.59, 0.31, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.29, 0.11, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.74, 0.42, 0.28, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.40, 0.17, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.68, 0.38, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.21, 0.08, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.68, 0.38, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.89, 0.63, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font_size = 16
+Button/colors/font_color = Color(1, 0.89, 0.63, 1)
+Button/colors/font_focus_color = Color(1, 0.89, 0.63, 1)
+Button/colors/font_hover_color = Color(1, 0.95, 0.77, 1)
+Button/colors/font_pressed_color = Color(1, 0.89, 0.63, 1)
+Button/styles/normal = SubResource("Button")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonPressed")
+Button/styles/focus = SubResource("ButtonFocus")
+Label/colors/font_color = Color(1, 0.89, 0.63, 1)
+PanelContainer/styles/panel = SubResource("Panel")
+ItemCard/base_type = &"PanelContainer"
+ItemCard/styles/panel = SubResource("Card")
 
 [node name="BattleInventoryMenu" type="CanvasLayer"]
 process_mode = 3
@@ -9,41 +121,62 @@ script = ExtResource("1_menu")
 
 [node name="ItemsButton" type="Button" parent="."]
 offset_left = 16.0
-offset_top = 16.0
-offset_right = 100.0
-offset_bottom = 48.0
+offset_top = 120.0
+offset_right = 112.0
+offset_bottom = 154.0
 focus_mode = 0
+theme = SubResource("MenuTheme")
 text = "Items"
 
 [node name="ItemsPanel" type="PanelContainer" parent="."]
 visible = false
+anchor_bottom = 0.82
 offset_left = 16.0
-offset_top = 56.0
-offset_right = 300.0
-offset_bottom = 180.0
+offset_top = 162.0
+offset_right = 480.0
+grow_vertical = 0
+theme = SubResource("MenuTheme")
 
 [node name="Content" type="VBoxContainer" parent="ItemsPanel"]
-theme_override_constants/separation = 12
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="ItemsPanel/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme = ExtResource("2_readout")
 text = "Items"
+vertical_alignment = 1
 
-[node name="Items" type="GridContainer" parent="ItemsPanel/Content"]
-columns = 4
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
+[node name="Scroll" type="ScrollContainer" parent="ItemsPanel/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="DemoItemsButton" type="Button" parent="ItemsPanel/Content"]
+[node name="Items" type="GridContainer" parent="ItemsPanel/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Empty" type="Label" parent="ItemsPanel/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "No items"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="ItemsPanel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DemoItemsButton" type="Button" parent="ItemsPanel/Content/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Equip demo items and restart"
 
-[node name="CloseButton" type="Button" parent="ItemsPanel/Content"]
+[node name="CloseButton" type="Button" parent="ItemsPanel/Content/Actions"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
 text = "Close"
-
-[node name="HoverPanel" type="PanelContainer" parent="."]
-visible = false
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="HoverPanel"]
-custom_minimum_size = Vector2(260, 0)
-mouse_filter = 2
-autowrap_mode = 2

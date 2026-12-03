@@ -2,10 +2,11 @@ extends CanvasLayer
 
 @onready var _toggle: Button = $ItemsButton
 @onready var _panel: PanelContainer = $ItemsPanel
-@onready var _items: GridContainer = $ItemsPanel/Content/Items
-@onready var _hover_panel: PanelContainer = $HoverPanel
-@onready var _hover_text: Label = $HoverPanel/Text
-@onready var _close: Button = $ItemsPanel/Content/CloseButton
+@onready var _scroll: ScrollContainer = $ItemsPanel/Content/Scroll
+@onready var _items: GridContainer = $ItemsPanel/Content/Scroll/Items
+@onready var _empty: Label = $ItemsPanel/Content/Empty
+@onready var _close: Button = $ItemsPanel/Content/Actions/CloseButton
+@onready var _demo: Button = $ItemsPanel/Content/Actions/DemoItemsButton
 
 var _owns_pause: bool = false
 
@@ -13,7 +14,7 @@ var _owns_pause: bool = false
 func _ready() -> void:
 	_toggle.pressed.connect(_on_items_button_pressed)
 	_close.pressed.connect(_on_close_button_pressed)
-	$ItemsPanel/Content/DemoItemsButton.pressed.connect(_on_demo_items_button_pressed)
+	_demo.pressed.connect(_on_demo_items_button_pressed)
 	GameState.inventory_changed.connect(_on_game_state_inventory_changed)
 	_refresh_items()
 
@@ -35,7 +36,7 @@ func _on_items_button_pressed() -> void:
 
 func _on_demo_items_button_pressed() -> void:
 	if not GameState.equip_demo_items():
-		$ItemsPanel/Content/DemoItemsButton.text = "Could not save demo items"
+		_demo.text = "Could not save demo items"
 		return
 	_set_open(false)
 	var result: Error = get_tree().reload_current_scene()
@@ -47,33 +48,15 @@ func _on_close_button_pressed() -> void:
 	_set_open(false)
 
 
-func _on_item_tile_mouse_entered(tile: Button, details: String) -> void:
-	if not _panel.visible:
-		return
-	_hover_text.text = details
-	_hover_panel.reset_size()
-	var viewport_size: Vector2 = _panel.get_viewport_rect().size
-	var desired: Vector2 = tile.global_position + Vector2(tile.size.x + 8.0, 0.0)
-	_hover_panel.position = Vector2(
-		clampf(desired.x, 0.0, maxf(0.0, viewport_size.x - _hover_panel.size.x)),
-		clampf(desired.y, 0.0, maxf(0.0, viewport_size.y - _hover_panel.size.y))
-	)
-	_hover_panel.show()
-
-
-func _on_item_tile_mouse_exited() -> void:
-	_hover_panel.hide()
-
-
 func _on_game_state_inventory_changed() -> void:
 	_refresh_items()
 
 
 func _set_open(open: bool) -> void:
-	_hover_panel.hide()
 	_panel.visible = open
 	if open:
 		_refresh_items()
+		_scroll.scroll_vertical = 0
 		_owns_pause = not get_tree().paused
 		get_tree().paused = true
 		_close.grab_focus()
@@ -83,44 +66,60 @@ func _set_open(open: bool) -> void:
 
 
 func _refresh_items() -> void:
-	_hover_panel.hide()
 	for child: Node in _items.get_children():
 		_items.remove_child(child)
 		child.queue_free()
 	var inventory: Dictionary[StringName, int] = GameState.get_battle_loadout()
+	_empty.visible = inventory.is_empty()
+	_scroll.visible = not inventory.is_empty()
 	var item_ids: Array[StringName] = inventory.keys()
 	item_ids.sort()
 	for item_id: StringName in item_ids:
-		var definition: ItemDefinition = GameState.get_item_definition(item_id)
-		var tile: Button = Button.new()
-		tile.custom_minimum_size = Vector2(64, 64)
-		tile.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		tile.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		tile.focus_mode = Control.FOCUS_NONE
-		var item_name: String = definition.display_name if definition != null else String(item_id)
-		var details: String = item_name
-		if definition != null:
-			details += "\n" + definition.description
-		tile.mouse_entered.connect(_on_item_tile_mouse_entered.bind(tile, details))
-		tile.mouse_exited.connect(_on_item_tile_mouse_exited)
-		if definition != null and definition.icon != null:
-			tile.icon = definition.icon
-			tile.expand_icon = true
-		else:
-			tile.text = str(item_ids.find(item_id) + 1)
-		var quantity: Label = Label.new()
-		quantity.name = "Quantity"
-		quantity.text = "×%d" % inventory[item_id]
-		quantity.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tile.add_child(quantity)
-		quantity.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-		quantity.offset_left = 5.0
-		quantity.offset_top = -22.0
-		quantity.offset_right = 59.0
-		quantity.offset_bottom = -3.0
-		quantity.add_theme_font_size_override("font_size", 12)
-		_items.add_child(tile)
-	if inventory.is_empty():
-		var empty: Label = Label.new()
-		empty.text = "No items"
-		_items.add_child(empty)
+		_items.add_child(_create_item_card(item_id, inventory[item_id]))
+
+
+func _create_item_card(item_id: StringName, count: int) -> PanelContainer:
+	var definition: ItemDefinition = GameState.get_item_definition(item_id)
+	var card: PanelContainer = PanelContainer.new()
+	card.theme_type_variation = &"ItemCard"
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+	var content: VBoxContainer = VBoxContainer.new()
+	content.add_theme_constant_override("separation", 6)
+	card.add_child(content)
+
+	var header: HBoxContainer = HBoxContainer.new()
+	header.add_theme_constant_override("separation", 6)
+	content.add_child(header)
+
+	if definition != null and definition.icon != null:
+		var icon: TextureRect = TextureRect.new()
+		icon.texture = definition.icon
+		icon.custom_minimum_size = Vector2(28, 28)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		header.add_child(icon)
+
+	var item_name: Label = Label.new()
+	item_name.text = definition.display_name if definition != null else String(item_id)
+	item_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	item_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	header.add_child(item_name)
+
+	var quantity: Label = Label.new()
+	quantity.text = "×%d" % count
+	quantity.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	quantity.add_theme_font_size_override("font_size", 14)
+	header.add_child(quantity)
+
+	if definition != null and not definition.description.is_empty():
+		var description: Label = Label.new()
+		description.text = definition.description
+		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		description.add_theme_font_size_override("font_size", 14)
+		description.add_theme_color_override("font_color", Color("#ecd4bf"))
+		content.add_child(description)
+
+	return card
