@@ -110,6 +110,9 @@ Button/styles/hover = SubResource("ButtonHover")
 Button/styles/pressed = SubResource("ButtonPressed")
 Button/styles/focus = SubResource("ButtonFocus")
 Label/colors/font_color = Color(1, 0.89, 0.63, 1)
+LineEdit/colors/font_color = Color(1, 0.89, 0.63, 1)
+LineEdit/styles/normal = SubResource("Card")
+LineEdit/styles/focus = SubResource("ButtonFocus")
 PanelContainer/styles/panel = SubResource("Panel")
 ItemCard/base_type = &"PanelContainer"
 ItemCard/styles/panel = SubResource("Card")
@@ -167,14 +170,31 @@ text = "No items"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CatalogScroll" type="ScrollContainer" parent="ItemsPanel/Content"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Catalog" type="VBoxContainer" parent="ItemsPanel/Content/CatalogScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
 [node name="Actions" type="HBoxContainer" parent="ItemsPanel/Content"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="DemoItemsButton" type="Button" parent="ItemsPanel/Content/Actions"]
+[node name="AddItemButton" type="Button" parent="ItemsPanel/Content/Actions"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Add item"
+
+[node name="RestartButton" type="Button" parent="ItemsPanel/Content/Actions"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Equip demo items and restart"
+text = "Restart to modify items"
 
 [node name="CloseButton" type="Button" parent="ItemsPanel/Content/Actions"]
 custom_minimum_size = Vector2(80, 0)
