@@ -11,6 +11,8 @@ signal measure(position: int)
 ## Tempo of the song in beats per minute.
 @export var bpm := 195
 
+@export var subdivision := 4 # how much each measure is subdivided. 2^subdivision = # notes
+
 ## Number of measures per repetition of the song's rhythm pattern.
 @export var measures := 117
 
@@ -21,13 +23,13 @@ var song_position: float = 0.0
 var song_position_in_beats: int = 1
 
 ## Duration of a single beat in seconds, derived from `bpm`.
-var sec_per_beat: float = 60.0 / bpm
+var sec_per_beat: float = 60.0 / (bpm * subdivision)
 
 ## Last beat index that was reported via signals, used to detect new beats.
 var last_reported_beat: int = 0
 
 ## Number of count-in beats played by the timer before the audio starts.
-var beats_before_start: int = 4
+var beats_before_start: int = 4 * subdivision
 
 ## Enables the wall-clock fallback after the count-in when no audio stream
 ## is assigned, so gameplay still works while testing without audio.
@@ -42,20 +44,25 @@ var measure_count: int = 1
 func _ready() -> void:
 	# Re-derive beat length here so exported `bpm` changes made in the
 	# editor are respected, and wire up the count-in timer signal.
-	sec_per_beat = 60.0 / bpm
+	sec_per_beat = 60.0 / (bpm * subdivision)
 	start_timer.timeout.connect(_on_start_timer_timeout)
 
 
-func _physics_process(_delta: float) -> void:
-	# While playing, track the song's playback position. Combining the
-	# reported playback position with the time since the last mix and
-	# subtracting output latency gives a more accurate clock than
-	# `get_playback_position()` alone.
+func _physics_process(delta: float) -> void:
+	if _counting_in:
+		song_position += delta
+		if song_position >= 0.0:
+			_counting_in = false
+			play()
+			_use_fallback_clock = stream == null
+		song_position_in_beats = int(floor(song_position / sec_per_beat)) + beats_before_start
+		_report_beat()
+		return
 	if playing and stream != null:
 		song_position = get_playback_position() + AudioServer.get_time_since_last_mix()
 		song_position -= AudioServer.get_output_latency()
 	elif _use_fallback_clock:
-		song_position += _delta
+		song_position += delta
 	else:
 		return
 	song_position_in_beats = int(floor(song_position / sec_per_beat)) + beats_before_start
@@ -73,13 +80,16 @@ func _report_beat() -> void:
 		last_reported_beat = song_position_in_beats
 		measure_count += 1
 
+var _counting_in := false
 
 func play_with_beat_offset(num: int) -> void:
 	# Schedule `num` count-in beats before the audio starts, ticking the
 	# beat signals once per beat via the timer.
 	beats_before_start = num
 	start_timer.wait_time = sec_per_beat
-	start_timer.start()
+	song_position = -num * sec_per_beat
+	#start_timer.start()
+	_counting_in = true
 
 
 func closest_beat(nth: int) -> Vector2:
@@ -123,4 +133,4 @@ func _on_start_timer_timeout() -> void:
 	_report_beat()
 	
 func is_song_running() -> bool:
-	return playing or _use_fallback_clock
+	return playing or _use_fallback_clock or _counting_in

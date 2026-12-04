@@ -14,7 +14,7 @@ const HIT_ACTIONS: Dictionary[String, int] = {
 	"hit_left": 3,
 }
 
-@export var start_delay_beats := 4
+@export var start_delay_beats := 16
 @export_file("*.json") var chart_path: String
 
 @onready var _conductor: AudioStreamPlayer = $Conductor
@@ -50,11 +50,12 @@ func _ready() -> void:
 	add_child(_judge)
 	_judge.judged.connect(_on_judge_judged)
 	_conductor.beat.connect(_on_conductor_beat)
+	await get_tree().create_timer(1.5).timeout
 	_conductor.play_with_beat_offset(start_delay_beats)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _chart_stopped:
+	if _chart_stopped and _conductor._counting_in:
 		return
 	var direction: int = -1
 	var released := false

@@ -21,7 +21,7 @@ signal missed
 @export var chart_coords := Vector3i.ZERO
 
 ## How many beats before the target beat the note spawns on screen.
-@export var beats_early := 4
+@export var beats_early := 16
 
 ## Half-width of the hit window in seconds. Input within this time of the
 ## target beat counts as a hit.
@@ -29,6 +29,8 @@ signal missed
 
 @onready var _hit_box: CollisionShape2D = $HitBox
 @onready var _hold_splash: CPUParticles2D = $HoldSplash
+
+@export var travel_seconds :=1.2
 
 var _conductor: AudioStreamPlayer
 var _sec_per_beat: float = 0.6
@@ -67,7 +69,7 @@ func _ready() -> void:
 	_conductor = get_tree().get_first_node_in_group("conductor")
 	if _conductor != null:
 		_sec_per_beat = _conductor.sec_per_beat
-	_travel_time = beats_early * _sec_per_beat
+	_travel_time = travel_seconds
 	_off_screen_position = _get_spawn_position()
 	position = _off_screen_position
 	_hold_splash.global_position = target_position
@@ -249,4 +251,4 @@ func _draw_forged_tail(height: float) -> void:
 func _get_bar_height() -> float:
 	if length_beats <= 1:
 		return TAP_HEIGHT
-	return length_beats * (TRAVEL_DISTANCE / float(beats_early))
+	return length_beats * _sec_per_beat / _travel_time * TRAVEL_DISTANCE

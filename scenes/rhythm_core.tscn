@@ -19,11 +19,11 @@ script/source = "extends Node2D
 
 [node name="RhythmCore" type="Node2D" unique_id=1686427591]
 script = ExtResource("3_core")
-chart_path = "res://charts/stormer.json"
+start_delay_beats = 52
+chart_path = "res://charts/chart.json"
 
 [node name="Conductor" parent="." unique_id=218649454 instance=ExtResource("1_7cdm0")]
 stream = ExtResource("3_tqkto")
-bpm = 101
 
 [node name="Background" type="Sprite2D" parent="." unique_id=717183974]
 z_index = -999
