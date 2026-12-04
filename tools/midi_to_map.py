@@ -176,8 +176,11 @@ def main():
     ap.add_argument("--include-drums", action="store_true")
     args = ap.parse_args()
 
-    if min(args.lanes, args.max_chord, args.subdivision) < 1:
-        sys.exit("--lanes, --max-chord and --subdivision must be >=1")
+    if min(args.lanes, args.max_chord, args.subdivision, args.max_hold) < 1:
+        sys.exit("--lanes, --max-chord, --subdivision, and --max_hold must be >=1")
+
+    if args.lanes < args.max_chord:
+        sys.exit("--max_chord may not exceed --lanes")
 
     import mido
     mid = mido.MidiFile(args.midi)
