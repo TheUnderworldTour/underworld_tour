@@ -1,6 +1,6 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://dqm4yrv5bsa65"]
 
-[ext_resource type="Texture2D" path="res://assets/hud/forged_plaque.svg" id="1_plaque"]
+[ext_resource type="Texture2D" uid="uid://bs0un2k6yvvng" path="res://assets/hud/forged_plaque.svg" id="1_plaque"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque"]
 content_margin_left = 34.0
