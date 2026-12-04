@@ -138,7 +138,7 @@ func _on_fight_button_pressed() -> void:
 	character_select.queue_free()
 	
 	CombatSetup.set_active_player(character_name)
-	CombatSetup.set_enemies(["skeleton1", "skeleton1", "skeleton1" , "skeleton1", "skeleton1"])
+	CombatSetup.set_enemies(CombatSetup.pick_random_enemies(4))
 	var result: Error = await CombatSetup.init_combat()
 	if result != OK:
 		_fight_button.disabled = false

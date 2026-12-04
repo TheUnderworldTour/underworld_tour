@@ -18,7 +18,7 @@ const ENEMY_SPACING := 150.0
 const ENEMY_SCALE := Vector2(0.2,0.2)
 
 var characters: Array[String] = ["guitarist", "bassist", "pianist", "drummer"]
-var enemy_pool: Array[String] = ["skeleton1"]
+var enemy_pool: Array[String] = ["skeleton1", "skeleton2"]
 
 var active_player := "guitarist"
 var active_enemies: Array[String] = []
@@ -40,7 +40,19 @@ func set_enemies(enemies: Array[String])-> void:
 	var core := _get_rhythm_scene(_get_combat_scene())
 	if core:
 		_apply_enemies(core)
-		
+
+func pick_random_enemies(count:int)-> Array[String]:
+	randomize()
+	
+	var selection : Array[String]
+	
+	for i in range(count):
+		var max_index = len(enemy_pool)-1
+		selection.append(enemy_pool[randi_range(0,max_index)])
+	
+	return selection
+	
+
 func init_combat() -> Error:
 	var tree := get_tree()
 	var old := tree.current_scene
