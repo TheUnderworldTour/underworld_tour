@@ -1,6 +1,7 @@
 extends Node3D
 
 const RHYTHM_SCENE: String = "res://scenes/rhythm_core.tscn"
+const CHAR_SELECT:= preload("res://scenes/character_select.tscn")
 const NODE_TITLES: Array[String] = ["Enemy", "Enemy", "Elite", "Item", "Shop", "Unknown", "Boss"]
 
 @onready var _map_path: Node3D = $MapPath
@@ -125,12 +126,18 @@ func _close_popup() -> void:
 	_panel.hide()
 
 
-# enters rhythm core directly; later nodes remain previews until progression exists
+# prompt character select, then enter battle; later nodes remain previews until progression exists
 func _on_fight_button_pressed() -> void:
 	if _selected_node_id != 0:
 		return
 	_fight_button.disabled = true
-	CombatSetup.set_active_player("pianist")
+	
+	var character_select := CHAR_SELECT.instantiate()
+	add_child(character_select)
+	var character_name = await character_select.get_node("char_select_control").send_char
+	character_select.queue_free()
+	
+	CombatSetup.set_active_player(character_name)
 	CombatSetup.set_enemies(CombatSetup.pick_random_enemies(4))
 	var result: Error = await CombatSetup.init_combat()
 	if result != OK:
