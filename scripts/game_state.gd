@@ -7,6 +7,8 @@ const SAVE_VERSION: int = 1
 const ITEM_DEFINITIONS: Array[ItemDefinition] = ItemCatalog.DEFINITIONS
 
 var _inventory: Dictionary[StringName, int] = {&"damage_boost": 1}
+var _sandbox_loadout: Dictionary[StringName, int] = {}
+var _sandbox_loadout_active: bool = false
 var _cleared_encounters: Dictionary[StringName, bool] = {}
 var _save_loaded: bool = true
 
@@ -41,7 +43,19 @@ func get_item_definition(item_id: StringName) -> ItemDefinition:
 
 
 func get_battle_loadout() -> Dictionary[StringName, int]:
+	if _sandbox_loadout_active:
+		return _sandbox_loadout.duplicate()
 	return _inventory.duplicate()
+
+
+func set_sandbox_loadout(loadout: Dictionary[StringName, int]) -> void:
+	_sandbox_loadout = loadout.duplicate()
+	_sandbox_loadout_active = true
+
+
+func clear_sandbox_loadout() -> void:
+	_sandbox_loadout.clear()
+	_sandbox_loadout_active = false
 
 
 func add_item(item_id: StringName, quantity: int = 1) -> bool:

@@ -60,6 +60,8 @@ func init_combat() -> Error:
 	if err != OK:
 		return err
 	
+	GameState.clear_sandbox_loadout()
+
 	while tree.current_scene == old or tree.current_scene == null:
 		await tree.process_frame
 	
