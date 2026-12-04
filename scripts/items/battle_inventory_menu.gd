@@ -72,6 +72,7 @@ func _on_restart_button_pressed() -> void:
 	_restart.grab_focus()
 	if _sandbox_loadout == _starting_loadout:
 		return
+	_set_open(false)
 	var result: Error = get_tree().reload_current_scene()
 	if result != OK:
 		push_error("Could not restart the battle: %s" % error_string(result))
