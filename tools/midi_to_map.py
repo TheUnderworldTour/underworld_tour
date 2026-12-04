@@ -8,7 +8,7 @@ Simplifications:
   * Short notes become taps, long ones are capped (--min-hold / --max-hold).
 
 Usage:
-    python midi_to_chart.py song.mid chart.json --track 1
+    python midi_to_map.py song.mid chart.json --track 1
 """
 import argparse
 import json
@@ -169,12 +169,15 @@ def main():
     ap.add_argument("--max-chord", type=int, default=2, help="max simultaneous notes (default 2)")
     ap.add_argument("--fast-gap", type=int, default=2,
                     help="notes this many steps apart or closer form a fast run (default 2)")
-    ap.add_argument("--min-hold", type=int, default=2, help="shorter notes become taps (default 8 = half note)")
+    ap.add_argument("--min-hold", type=int, default=8, help="shorter notes become taps (default 8 = half note)")
     ap.add_argument("--max-hold", type=int, default=32, help="cap on hold length (default 32)")
     ap.add_argument("--track", type=int, default=None)
     ap.add_argument("--channel", type=int, default=None)
     ap.add_argument("--include-drums", action="store_true")
     args = ap.parse_args()
+
+    if min(args.lanes, args.max_chord, args.subdivision) < 1:
+        sys.exit("--lanes, --max-chord and --subdivision must be >=1")
 
     import mido
     mid = mido.MidiFile(args.midi)
