@@ -90,7 +90,7 @@ func _add_option(char: String, pos: Vector2)-> Button:
 func _update_max_width():
 	var count := button_box.get_child_count()
 	var sep := button_box.get_theme_constant("separation")
-	var max_total:= max_btn_size.x * count + sep * count * (count - 1)
+	var max_total:= max_btn_size.x * count + sep * (count - 1)
 	
 	var parent_width: float = button_box.get_parent_control().size.x
 	button_box.custom_minimum_size.x=0
@@ -112,6 +112,7 @@ func _on_start_pressed():
 
 func _ready():
 	for b in button_box.get_children(): # clear visualizers
+		button_box.remove_child(b)
 		b.queue_free()
 		
 	for i in characters.size():
