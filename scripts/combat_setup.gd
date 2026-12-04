@@ -34,7 +34,7 @@ func set_active_player(player:String)-> void:
 	var core := _get_rhythm_scene(_get_combat_scene())
 	if core:
 		_apply_player_layout(core)
-		
+
 func set_enemies(enemies: Array[String])-> void:
 	active_enemies = enemies
 	var core := _get_rhythm_scene(_get_combat_scene())
@@ -52,7 +52,6 @@ func pick_random_enemies(count:int)-> Array[String]:
 	
 	return selection
 	
-
 func init_combat() -> Error:
 	var tree := get_tree()
 	var old := tree.current_scene
