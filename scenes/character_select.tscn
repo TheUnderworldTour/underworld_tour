@@ -3,32 +3,48 @@
 [ext_resource type="Script" uid="uid://dj3vlm041ug0" path="res://scripts/character_select.gd" id="1_jgus3"]
 [ext_resource type="PackedScene" uid="uid://c5m10mnof5x6c" path="res://scenes/character_portrait.tscn" id="1_x8mhf"]
 
-[sub_resource type="Theme" id="Theme_x8mhf"]
+[sub_resource type="Theme" id="Theme_jgus3"]
 
-[node name="CharacterSelect" type="Control" unique_id=2089956726]
+[node name="CharacterSelect" type="CanvasLayer" unique_id=311830671]
+offset = Vector2(576, 324)
+transform = Transform2D(1, 0, 0, 1, 576, 324)
+
+[node name="char_select_control" type="Control" parent="." unique_id=1039410321]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_x8mhf")
+anchors_preset = 0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 616.0
+offset_bottom = 364.0
 script = ExtResource("1_jgus3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=84849339]
+[node name="Panel" type="Panel" parent="char_select_control" unique_id=936088581]
+modulate = Color(1.823454, 1.823454, 1.823454, 1)
 layout_mode = 0
-offset_left = -578.0
-offset_top = -322.0
-offset_right = 577.0
-offset_bottom = 322.0
+offset_left = -1172.0
+offset_top = -652.0
+offset_right = 3.0
+offset_bottom = 14.0
 
-[node name="button_box" type="HBoxContainer" parent="VBoxContainer" unique_id=1490702168]
+[node name="vertical_container" type="VBoxContainer" parent="char_select_control" unique_id=84849339]
+layout_mode = 0
+offset_left = -1154.0
+offset_top = -646.0
+offset_right = 1.0
+offset_bottom = -2.0
+
+[node name="title" type="Label" parent="char_select_control/vertical_container" unique_id=263561175]
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "Choose your opener"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="button_box" type="HBoxContainer" parent="char_select_control/vertical_container" unique_id=1490702168]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="guitar_btn" type="Button" parent="VBoxContainer/button_box" unique_id=192668983]
+[node name="guitar_btn" type="Button" parent="char_select_control/vertical_container/button_box" unique_id=192668983]
 custom_minimum_size = Vector2(175.2, 10)
 custom_maximum_size = Vector2(219, -1)
 clip_contents = true
@@ -36,49 +52,73 @@ layout_mode = 2
 size_flags_horizontal = 4
 toggle_mode = true
 
-[node name="guitarist_portrait" parent="VBoxContainer/button_box/guitar_btn" unique_id=113705700 instance=ExtResource("1_x8mhf")]
+[node name="guitarist_portrait" parent="char_select_control/vertical_container/button_box/guitar_btn" unique_id=113705700 instance=ExtResource("1_x8mhf")]
 position = Vector2(87.6, 212.675)
 scale = Vector2(0.79, 0.79)
 
-[node name="bass_btn" type="Button" parent="VBoxContainer/button_box" unique_id=1260040489]
+[node name="bass_btn" type="Button" parent="char_select_control/vertical_container/button_box" unique_id=1260040489]
 custom_minimum_size = Vector2(175.2, 10)
 custom_maximum_size = Vector2(219, -1)
 clip_contents = true
 layout_mode = 2
 toggle_mode = true
 
-[node name="bassist_portrait" parent="VBoxContainer/button_box/bass_btn" unique_id=780195653 instance=ExtResource("1_x8mhf")]
+[node name="bassist_portrait" parent="char_select_control/vertical_container/button_box/bass_btn" unique_id=780195653 instance=ExtResource("1_x8mhf")]
 position = Vector2(87.6, 178.01)
 scale = Vector2(0.79, 0.79)
 character_name = "bassist"
 
-[node name="piano_btn" type="Button" parent="VBoxContainer/button_box" unique_id=1484017093]
+[node name="piano_btn" type="Button" parent="char_select_control/vertical_container/button_box" unique_id=1484017093]
 custom_minimum_size = Vector2(175.2, 10)
 custom_maximum_size = Vector2(219, -1)
 clip_contents = true
 layout_mode = 2
 toggle_mode = true
 
-[node name="pianist_portrait" parent="VBoxContainer/button_box/piano_btn" unique_id=1314737774 instance=ExtResource("1_x8mhf")]
+[node name="pianist_portrait" parent="char_select_control/vertical_container/button_box/piano_btn" unique_id=1314737774 instance=ExtResource("1_x8mhf")]
 position = Vector2(87.6, 114.235)
 scale = Vector2(0.79, 0.79)
 character_name = "pianist"
 
-[node name="drum_btn" type="Button" parent="VBoxContainer/button_box" unique_id=1311777554]
+[node name="drum_btn" type="Button" parent="char_select_control/vertical_container/button_box" unique_id=1311777554]
 custom_minimum_size = Vector2(175.2, 10)
 custom_maximum_size = Vector2(219, -1)
 clip_contents = true
 layout_mode = 2
 toggle_mode = true
 
-[node name="drummer_portrait" parent="VBoxContainer/button_box/drum_btn" unique_id=963683276 instance=ExtResource("1_x8mhf")]
+[node name="drummer_portrait" parent="char_select_control/vertical_container/button_box/drum_btn" unique_id=963683276 instance=ExtResource("1_x8mhf")]
 position = Vector2(87.6, 196.185)
 scale = Vector2(0.79, 0.79)
 character_name = "drummer"
 
-[node name="start_btn" type="Button" parent="VBoxContainer" unique_id=110506550]
+[node name="bottom_box" type="HBoxContainer" parent="char_select_control/vertical_container" unique_id=606742881]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Content" type="VBoxContainer" parent="char_select_control/vertical_container/bottom_box" unique_id=498287782]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="char_select_control/vertical_container/bottom_box/Content" unique_id=798560268]
+layout_mode = 2
+text = "Items"
+
+[node name="Items" type="GridContainer" parent="char_select_control/vertical_container/bottom_box/Content" unique_id=789390428]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="start_btn" type="Button" parent="char_select_control/vertical_container/bottom_box" unique_id=110506550]
 custom_minimum_size = Vector2(900, 200)
-custom_maximum_size = Vector2(900, 191.435)
+custom_maximum_size = Vector2(900, 150)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
+theme = SubResource("Theme_jgus3")
+theme_override_font_sizes/font_size = 86
+disabled = true
+text = "Go"
