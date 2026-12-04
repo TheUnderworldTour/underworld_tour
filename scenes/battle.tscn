@@ -21,7 +21,7 @@ missed_note_penalty = SubResource("Resource_missed_note")
 extra_note_penalty = SubResource("Resource_extra_note")
 
 [node name="RhythmCore" parent="." unique_id=258857909 instance=ExtResource("2_rhythm")]
-chart_path = "res://charts/chart.json"
+chart_path = "res://charts/stormer_drums.json"
 
 [node name="PauseScreen" parent="." unique_id=586033016 instance=ExtResource("4_a12nh")]
 
