@@ -131,7 +131,7 @@ func _on_fight_button_pressed() -> void:
 		return
 	_fight_button.disabled = true
 	CombatSetup.set_active_player("pianist")
-	CombatSetup.set_enemies(["skeleton1", "skeleton1", "skeleton1" , "skeleton1", "skeleton1"])
+	CombatSetup.set_enemies(CombatSetup.pick_random_enemies(30))
 	var result: Error = await CombatSetup.init_combat()
 	if result != OK:
 		_fight_button.disabled = false
