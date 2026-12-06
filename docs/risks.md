@@ -10,7 +10,7 @@
 
 Musical timing and gameplay events may not remain synchronized across the game's systems; if synchronization is unreliable, music-based interactions may feel inconsistent and undermine the core gameplay experience.
 
-- **Owner:** [Team member responsible for the music system]
+- **Owner:** Graham Brown
 - **Response:** Mitigate. Prototype musical timing and event synchronization early, then test under representative gameplay conditions.
 - **Trigger:** Musical events consistently occur at unintended times or require manual corrections during integration.
 
@@ -18,7 +18,7 @@ Musical timing and gameplay events may not remain synchronized across the game's
 
 Gameplay, music, UI, and character presentation may depend on incompatible assumptions about shared state or event timing; if these interfaces are not agreed upon early, integration may require substantial rework.
 
-- **Owner:** [Technical lead or integration owner]
+- **Owner:** Kyler Bjugan-Green
 - **Response:** Mitigate. Document component interfaces, agree on signal and method contracts, and integrate a minimal working version of each system early.
 - **Trigger:** Components require incompatible changes to their interfaces before they can work together.
 
@@ -26,7 +26,7 @@ Gameplay, music, UI, and character presentation may depend on incompatible assum
 
 The target audience has not yet validated the core gameplay loop; if players do not find the combination of roguelike mechanics and musical interactions engaging, the game may fail to deliver its intended experience.
 
-- **Owner:** [Design or playtesting lead]
+- **Owner:** Graham Brown
 - **Response:** Mitigate. Build a small playable prototype and conduct playtests before expanding the game's content.
 - **Trigger:** Playtesters consistently struggle to understand the core loop or do not find its central interactions engaging.
 
@@ -34,7 +34,7 @@ The target audience has not yet validated the core gameplay loop; if players do 
 
 The planned mechanics, content, art, audio, and interface work may exceed the team's available time; if the scope is not reduced early enough, the final game may lack a complete and polished core experience.
 
-- **Owner:** [Project coordinator]
+- **Owner:** Matt Vemuri
 - **Response:** Mitigate. Define a minimum viable game, prioritize the core gameplay loop, and defer optional features until the essential systems are complete.
 - **Trigger:** The minimum playable loop is not integrated by the team's agreed milestone.
 
