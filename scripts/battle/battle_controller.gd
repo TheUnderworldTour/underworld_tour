@@ -12,6 +12,7 @@ var player_instrument: int = ItemDefinition.Instrument.GUITAR
 @export var missed_note_penalty: RhythmPenalty
 @export var extra_note_penalty: RhythmPenalty
 
+@onready var _health_bar = $BattleHud/HealthBar
 @onready var _rhythm_core: RhythmCore = $RhythmCore
 @onready var _player_health_label: Label = $BattleHud/Readout/PlayerHealth
 @onready var _boss_health_label: Label = $BattleHud/Readout/BossHealth
@@ -80,6 +81,9 @@ func _publish_state() -> void:
 
 
 func _refresh_health() -> void:
+	_health_bar.health = _state.player_health
+	_health_bar.update_health_ui()
+	
 	_player_health_label.text = "Player HP: %.1f / %.0f" % [
 		_state.player_health, _state.player_max_health,
 	]

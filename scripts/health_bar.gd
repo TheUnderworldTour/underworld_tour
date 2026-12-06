@@ -1,11 +1,11 @@
-extends Node2D
+extends CanvasLayer
 
-const MAX_HEALTH = 10
-var health = MAX_HEALTH
+const PLAYER_HEALTH = 100
+var health = PLAYER_HEALTH
 
 func _ready() -> void: 
 	update_health_ui()
-	$HealthBar.max_value = MAX_HEALTH
+	$HealthBar.max_value = PLAYER_HEALTH
 	
 func update_health_ui(): 
 	set_health_label()
@@ -24,5 +24,5 @@ func _input(event: InputEvent) -> void:
 func damage() -> void: 
 	health -= 1
 	if health < 0: 
-		health = MAX_HEALTH
+		health = PLAYER_HEALTH
 	update_health_ui()
