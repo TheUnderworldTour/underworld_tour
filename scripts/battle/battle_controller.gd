@@ -84,6 +84,10 @@ func _refresh_health() -> void:
 	_health_bar.health = _state.player_health
 	_health_bar.update_health_ui()
 	
+	_health_bar.set_health(
+	_state.player_health,
+	_state.player_max_health
+)
 	_player_health_label.text = "Player HP: %.1f / %.0f" % [
 		_state.player_health, _state.player_max_health,
 	]

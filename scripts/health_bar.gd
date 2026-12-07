@@ -1,28 +1,15 @@
 extends CanvasLayer
 
-const PLAYER_HEALTH = 100
-var health = PLAYER_HEALTH
+var health: float = 0.0
+var max_health: float = 1.0
 
-func _ready() -> void: 
+func set_health(current: float, maximum: float) -> void:
+	max_health = maxf(maximum, 1.0)
+	health = clampf(current, 0.0, max_health)
+
+	$HealthBar.max_value = max_health
 	update_health_ui()
-	$HealthBar.max_value = PLAYER_HEALTH
-	
-func update_health_ui(): 
-	set_health_label()
-	set_health_bar()
 
-func set_health_label() -> void: 
-	$HealthLabel.text = "Health: %s" % health
-
-func set_health_bar() -> void:
+func update_health_ui() -> void:
+	$HealthLabel.text = "Health: %.0f / %.0f" % [health, max_health]
 	$HealthBar.value = health
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		damage ()
-		
-func damage() -> void: 
-	health -= 1
-	if health < 0: 
-		health = PLAYER_HEALTH
-	update_health_ui()
