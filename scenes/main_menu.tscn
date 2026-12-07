@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://0do8466bnxyd"]
+
+[ext_resource type="Script" uid="uid://c4njrkb6qs11n" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Script" uid="uid://bb2tsk5j17ije" path="res://scripts/menu.gd" id="2_ekxnf"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=218545801]
+script = ExtResource("1_ekxnf")
+
+[node name="Menu" type="Control" parent="." unique_id=1308696779]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 647.0
+script = ExtResource("2_ekxnf")
+
+[node name="Panel" type="Panel" parent="Menu" unique_id=2042602604]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu" unique_id=660307699]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.5
+offset_top = -81.5
+offset_right = 124.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Menu/VBoxContainer" unique_id=41453911]
+layout_mode = 2
+text = "Underworld Tour"
+horizontal_alignment = 1
+
+[node name="Start Game" type="Button" parent="Menu/VBoxContainer" unique_id=591456064]
+layout_mode = 2
+text = "Start Game"
+
+[node name="Continue Game" type="Button" parent="Menu/VBoxContainer" unique_id=949456612]
+layout_mode = 2
+text = "Continue Game"
+
+[node name="Options" type="Button" parent="Menu/VBoxContainer" unique_id=1395477194]
+layout_mode = 2
+text = "Options"
+
+[node name="Leave Game" type="Button" parent="Menu/VBoxContainer" unique_id=860944292]
+layout_mode = 2
+text = "Leave Game"
+
+[connection signal="pressed" from="Menu/VBoxContainer/Start Game" to="Menu" method="_on_start_game_pressed"]
+[connection signal="pressed" from="Menu/VBoxContainer/Leave Game" to="Menu" method="_on_leave_game_pressed"]
