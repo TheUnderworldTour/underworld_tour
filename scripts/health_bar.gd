@@ -11,5 +11,4 @@ func set_health(current: float, maximum: float) -> void:
 	update_health_ui()
 
 func update_health_ui() -> void:
-	$HealthLabel.text = "Health: %.0f / %.0f" % [health, max_health]
 	$HealthBar.value = health
