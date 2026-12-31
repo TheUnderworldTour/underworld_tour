@@ -190,7 +190,7 @@ func _apply_enemies()-> void:
 		# set position
 		enemy.position = ENEMY_POS
 		#calculate enemy x offset
-		enemy.position.x = ((2.0 * i)/(count - 1.0) -1) * ENEMY_SPACING_X
+		enemy.position.x = (i - (count - 1)/2.0) * ENEMY_SPACING_X
 		# set scale
 		enemy.scale = Vector3.ONE * ENEMY_SCALE
 		
