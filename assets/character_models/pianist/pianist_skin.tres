@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://7hcpvffy0xy1"]
+
+[ext_resource type="Shader" uid="uid://cx0nmf6pkbq34" path="res://assets/character_models/pianist/pianist_skin.gdshader" id="1_qb5p8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qb5p8")
+shader_parameter/albedo = Color(0.835, 0.592, 0.424, 1)
+shader_parameter/use_albedo_tex = false
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.35
+shader_parameter/sss_strength = 0.4
+shader_parameter/transmit_color = Color(0.9, 0.3, 0.15, 1)
+shader_parameter/transmit_depth = 0.15
+shader_parameter/transmit_boost = 0.7

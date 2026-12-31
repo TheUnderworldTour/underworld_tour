@@ -28,7 +28,7 @@ const HIT_ACTIONS: Dictionary[String, int] = {
 	{"direction": 3, "position": Vector2(350, 550)},
 ]
 
-@onready var character_portrait: CharacterPortrait = $GuitaristPortrait
+@onready var character_portrait: CharacterPortrait = $SubViewportContainer/SubViewport/GuitaristPortrait
 
 var _judge: Judge
 var _next_note: int = 0

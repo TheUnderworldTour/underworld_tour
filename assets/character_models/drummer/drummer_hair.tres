@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dkcx8f7klwgx5"]
+
+[ext_resource type="Shader" uid="uid://cmtt5hgrfyyj8" path="res://assets/character_models/drummer/drummer_hair.gdshader" id="1_exb37"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_exb37")
+shader_parameter/color_a = Color(0.549, 0.478, 0.408, 1)
+shader_parameter/color_b = Color(0.831, 0.725, 0.624, 1)
+shader_parameter/normal_mix = 0.095
+shader_parameter/light_strength = 1.0
+shader_parameter/ambient_floor = 0.0

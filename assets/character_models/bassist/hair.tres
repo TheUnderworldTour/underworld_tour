@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b8s2dq3cgtmxy"]
+
+[ext_resource type="Shader" uid="uid://dw5rqnnvn2plv" path="res://assets/character_models/bassist/hair.gdshader" id="1_8csrb"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8csrb")
+shader_parameter/light_color = Color(1, 1, 0, 1)
+shader_parameter/shadow_color = Color(0.2, 0.2, 0.3, 1)
+shader_parameter/threshold = 0.5

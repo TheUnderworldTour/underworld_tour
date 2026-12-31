@@ -88,3 +88,6 @@ limits/debugger/max_errors_per_second=1
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/subsurface_scattering/subsurface_scattering_quality=2
+environment/subsurface_scattering/subsurface_scattering_scale=0.108
+environment/subsurface_scattering/subsurface_scattering_depth_scale=0.032

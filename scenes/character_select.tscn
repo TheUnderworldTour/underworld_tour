@@ -53,8 +53,7 @@ size_flags_horizontal = 4
 toggle_mode = true
 
 [node name="guitarist_portrait" parent="char_select_control/vertical_container/button_box/guitar_btn" unique_id=113705700 instance=ExtResource("1_x8mhf")]
-position = Vector2(87.6, 212.675)
-scale = Vector2(0.79, 0.79)
+transform = Transform3D(0.79, 0, 0, 0, 0.79, 0, 0, 0, 0, 87.6, 212.675, 0)
 
 [node name="bass_btn" type="Button" parent="char_select_control/vertical_container/button_box" unique_id=1260040489]
 custom_minimum_size = Vector2(175.2, 10)
@@ -64,8 +63,7 @@ layout_mode = 2
 toggle_mode = true
 
 [node name="bassist_portrait" parent="char_select_control/vertical_container/button_box/bass_btn" unique_id=780195653 instance=ExtResource("1_x8mhf")]
-position = Vector2(87.6, 178.01)
-scale = Vector2(0.79, 0.79)
+transform = Transform3D(0.79, 0, 0, 0, 0.79, 0, 0, 0, 0, 87.6, 178.01, 0)
 character_name = "bassist"
 
 [node name="piano_btn" type="Button" parent="char_select_control/vertical_container/button_box" unique_id=1484017093]
@@ -76,8 +74,7 @@ layout_mode = 2
 toggle_mode = true
 
 [node name="pianist_portrait" parent="char_select_control/vertical_container/button_box/piano_btn" unique_id=1314737774 instance=ExtResource("1_x8mhf")]
-position = Vector2(87.6, 114.235)
-scale = Vector2(0.79, 0.79)
+transform = Transform3D(0.79, 0, 0, 0, 0.79, 0, 0, 0, 0, 87.6, 114.235, 0)
 character_name = "pianist"
 
 [node name="drum_btn" type="Button" parent="char_select_control/vertical_container/button_box" unique_id=1311777554]
@@ -88,8 +85,7 @@ layout_mode = 2
 toggle_mode = true
 
 [node name="drummer_portrait" parent="char_select_control/vertical_container/button_box/drum_btn" unique_id=963683276 instance=ExtResource("1_x8mhf")]
-position = Vector2(87.6, 196.185)
-scale = Vector2(0.79, 0.79)
+transform = Transform3D(0.79, 0, 0, 0, 0.79, 0, 0, 0, 0, 87.6, 196.185, 0)
 character_name = "drummer"
 
 [node name="bottom_box" type="HBoxContainer" parent="char_select_control/vertical_container" unique_id=606742881]

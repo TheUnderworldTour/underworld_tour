@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://of36io1ixhyp"]
+
+[ext_resource type="Shader" uid="uid://gffvk3c61s0k" path="res://assets/character_models/drummer/drummer_skin.gdshader" id="1_qgi3f"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qgi3f")
+shader_parameter/albedo = Color(0.906, 0.631, 0.514, 1)
+shader_parameter/use_albedo_tex = false
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.35
+shader_parameter/sss_strength = 0.4
+shader_parameter/transmit_color = Color(0.9, 0.3, 0.15, 1)
+shader_parameter/transmit_depth = 0.15
+shader_parameter/transmit_boost = 0.7
