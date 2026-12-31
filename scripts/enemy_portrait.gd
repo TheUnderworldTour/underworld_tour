@@ -2,7 +2,7 @@ class_name EnemyPortrait
 extends CharacterPortrait
 
 func _get_portrait_root()-> String:
-	return "res://assets/enemy_portraits/"
+	return "res://assets/enemy_models/"
 
 func _take_hit()->void:
 	play_bad()
